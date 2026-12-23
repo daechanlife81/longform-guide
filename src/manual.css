@@ -1,0 +1,10 @@
+@import '@fontsource-variable/pretendard/dynamic-subset.css';
+@import '@fontsource-variable/geist-mono';
+:root { --sl-font:"Pretendard Variable",sans-serif; --sl-font-mono:"Geist Mono Variable",monospace; --sl-color-accent-low:#51250f; --sl-color-accent:#f86723; --sl-color-accent-high:#ffac79; --sl-color-bg:#0b0d10; --sl-color-bg-nav:#101216; --sl-content-width:43rem; }
+:root[data-theme=light] { --sl-color-accent:#a73b09; --sl-color-accent-high:#933300; --sl-color-accent-low:#ffdfcd; --sl-color-bg:#fff; --sl-color-bg-nav:#f9f8f7; }
+.site-title { letter-spacing:-.05em; font-weight:800 }
+.sl-markdown-content { line-height:1.88; word-break:keep-all; overflow-wrap:anywhere; }
+.sl-markdown-content h2 { font-size:1.48rem; letter-spacing:-.035em; }
+.player { width:100%; aspect-ratio:16/9; border:none; border-radius:14px; background:#16191c; }
+h1#_top { text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; letter-spacing:-.045em; line-height:1.24; font-size:clamp(1.7rem,2.75vw,2.45rem) }
+@media(max-width:480px) { .player { aspect-ratio:4/3 } }
