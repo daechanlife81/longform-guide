@@ -1,0 +1,90 @@
+---
+import '../studio.css'
+import { sections, videos } from '../../library.mjs'
+const base = import.meta.env.BASE_URL
+const url = new URL(Astro.url.pathname, Astro.site)
+const first = ['intro','install','flow','topic','formats','voice','queue','signals','diagnose','commands']
+const stages = [
+ ['기획','바코드의 0은 왜 사라졌을까?','숫자처럼 보이는 상품 코드 하나에서 영상의 질문을 찾습니다.','tech/topic'],
+ ['음성','“앞에 있던 0 두 개가 사라졌습니다.”','장면별로 목소리를 만들고 실제로 읽은 길이를 잽니다.','engine/voice'],
+ ['장면','같은 코드, 달라진 두 칸','설명을 듣는 순간 값이 바뀌도록 말과 화면을 맞춥니다.','engine/scene'],
+ ['검수','숫자와 발음이 맞는지 재생해 봅니다.','자막, 화면 잘림, 마지막 음절까지 확인한 뒤 비축합니다.','tech/review'],
+ ['발행','검수를 통과한 한 편을 큐에서 꺼냅니다.','업로드한 영상의 ID를 기록하고 공개 상태를 확인합니다.','release/queue'],
+ ['분석','어떤 질문을 다음 편에서 다룰까요?','같은 형식의 조회수와 시청 지속을 비교해 후속편을 기획합니다.','growth/signals']
+]
+const bar = (i:number) => 5+Math.abs(Math.sin(i*3.37)*Math.sin(i*.32)*Math.cos(i*.12))*39
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Longform · 한 편의 영상이 만들어지는 과정</title>
+  <meta name="description" content="기획, 음성, 모션그래픽, 검수와 발행까지. 예시 영상을 따라 배우는 Longform 한국어 제작 매뉴얼."/>
+  <link rel="icon" href={base+"favicon.svg"}/>
+  <link rel="canonical" href={url}/><meta property="og:title" content="Longform · 영상 제작 가이드"/><meta property="og:url" content={url}/><meta property="og:type" content="website"/>
+  <meta property="og:description" content="한 편의 영상을 따라가는 한국어 제작 매뉴얼과 실습."/>
+</head>
+<body>
+<header><nav>
+ <a class="brand" href={base}><svg width="33" height="32" viewBox="0 0 33 32" aria-hidden="true"><path fill="#ff783e" d="M0 2h7v28H0zM11 2h6v28h-6zM21 2l12 14-12 14z"/></svg>Longform</a>
+ <a href="#desk">제작 과정</a><a href="#book">매뉴얼</a><a href="#stories">영상 해설</a>
+ <a class="find" href={base+'start/intro/#search'}><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m12 12 5 5"/></svg>검색</a>
+</nav></header>
+<main>
+<section class="hero">
+ <div class="intro">
+  <small><i></i> LONGFORM &nbsp; / &nbsp; PRODUCTION GUIDE</small>
+  <h1>한 편의 영상이<br/>만들어지는 과정<span>.</span></h1>
+  <p>첫 질문을 고르는 순간부터 시청자가 남긴 반응까지. <br/>실제 영상 한 편으로 제작의 여섯 단계를 따라가 보세요.</p>
+  <div class="actions"><a class="cta" href={base+'start/intro/'}>매뉴얼 읽기 <b>↗</b></a><a class="secondary" href="#stories">영상 사례 보기 <b>↓</b></a></div>
+ </div>
+ <div class="art" aria-hidden="true">
+  <div class="grid"></div>
+  <div class="stack">
+   <div class="plane back"><div class="strips"></div></div>
+   <div class="plane middle"><div class="strips"></div></div>
+   <div class="plane front">
+    <div class="meta"><span>SCENE &nbsp; 03</span><span>00:00:12:16</span></div>
+    <div class="sample"><span>00</span>127</div>
+    <div class="under">A1 &nbsp; / &nbsp; 상품 코드</div>
+    <div class="wave">{Array.from({length:88},(_,i)=><em style={'height:'+bar(i)+'px'}></em>)}</div>
+    <div class="scrub"></div>
+   </div>
+  </div>
+  <span class="fig">FIG. 01 &nbsp; / &nbsp; VIDEO LAYERS</span>
+ </div>
+</section>
+<section id="desk" aria-label="단계별 제작 예시">
+ <div class="track">{stages.map(([name],i)=><button aria-pressed={i===2 ? "true":"false"} aria-controls={'s'+i}><span>0{i+1}</span>{name}</button>)}</div>
+ <div aria-live="polite">{stages.map(([name,title,desc,path],i)=><div class="detail" id={'s'+i} hidden={i!==2}><div><h2>{title}</h2><p>{desc}</p></div><a href={base+path+'/'}>{name} 가이드 ↗</a></div>)}</div>
+</section>
+<section id="book">
+ <small>01 &nbsp; / &nbsp; MANUAL</small><h2>제작 매뉴얼</h2>
+ <div class="list">{sections.slice(0,10).map(([slug,title],i)=><a href={base+slug+'/'+first[i]+'/'}><span>{String(i+1).padStart(2,'0')}</span>{title}<b>↗</b></a>)}</div>
+</section>
+<section id="stories">
+ <small>02 &nbsp; / &nbsp; FIELD NOTES</small><h2>영상으로 보는 실전 사례</h2>
+ <div class="cases">{Object.entries(videos).map(([slug,[id,date,title,kind]])=><a href={base+'watch/'+slug+'/'}>
+ <img loading="lazy" alt="" width="480" height="360" src={'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'}/><small>{kind} &nbsp; / &nbsp; {date.slice(0,10)}</small>{title}</a>)}</div>
+</section>
+</main>
+<footer>Longform &nbsp; / &nbsp; 한국어 제작 가이드<a href="#top">맨 위로 ↑</a></footer>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.track button')
+  const samples = ['00127 ?', '공 공 일 이 칠', '00127', '00127 ✓', 'ON AIR', '다음 편?']
+  const clip = document.querySelector<HTMLElement>('.sample')!
+  const original = clip.innerHTML
+  for(const current of buttons) current.onclick = () => {
+    const index = Array.from(buttons).indexOf(current)
+    if (index===2) clip.innerHTML=original
+    else clip.textContent=samples[index]
+    clip.classList.toggle('compact',index!==2)
+    document.querySelector('.meta span')!.textContent='STEP  0'+(index+1)
+    document.querySelector('.under')!.textContent=current.lastChild!.textContent
+    for(const b of buttons) {
+      b.setAttribute('aria-pressed',String(current===b))
+      document.getElementById(b.getAttribute('aria-controls')!)!.hidden = b!==current
+    }
+  }
+</script>
+</body></html>
